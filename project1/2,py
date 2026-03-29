@@ -1,0 +1,31 @@
+def can_type_with_list(text, x):
+    text_list = list(text.lower())
+    for char in x.lower():
+        if char in text_list:
+            text_list.remove(char)
+        else:
+            return False 
+    return True
+text = "Abhcdemlnlo"
+x = "hello"
+
+if can_type_with_list(text, x):
+    print(f"Yes, '{x}' can be formed from '{text}'.")
+else:
+    print(f"No, '{x}' cannot be formed from '{text}'.")
+
+s1=list("MANI")
+S2=list("MAIN")
+print(s1.sort()==S2.sort())
+
+def pangram(s):
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    for char in alphabet:
+        if char not in s.lower():
+            return False
+    return True     
+s = "The quick  fox jumps over the lazy dog"
+if pangram(s):
+    print("The string is a pangram.")   
+else:
+    print("The string is not a pangram.")   
